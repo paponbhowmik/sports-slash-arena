@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Sports Slash Arena — slice sports balls, avoid dangerous hazards, and beat your high score.">
+  <title>Sports Slash Arena — Arcade Challenge</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Sports Slash Arena home">
+        <span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 3 5.2 9.2L20 20l-5.2-7.8L20 3Zm0 17 10.4 2.2L35 28.5M20 20 9.6 22.2 5 28.5m15-8.5v17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text"><strong>SPORTS <b>SLASH</b></strong><small>ARENA / ARCADE SERIES</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="best-chip"><span class="best-icon">✦</span><span>PERSONAL BEST</span><b id="bestTop">0000</b></div>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Turn sound off" title="Sound on">♫</button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> THE ULTIMATE SPORTS ARCADE</p>
+        <h1>SLICE THE <span>RUSH.</span></h1>
+        <p class="hero-subtitle">Fast hands. Clean cuts. Avoid the hazards. How long can you stay in the arena?</p>
+      </div>
+      <div class="hero-badge" aria-label="Arcade mode"><span class="badge-ring">S</span><span><b>ARCADE</b><small>60 SEC MATCH</small></span></div>
+    </section>
+
+    <section class="game-panel" aria-label="Sports Slash Arena game">
+      <div class="panel-toolbar">
+        <div class="match-label"><span class="live-dot"></span><span>LIVE MATCH</span><i></i><span id="modeLabel">ARCADE / 60 SEC</span></div>
+        <div class="toolbar-right"><span class="swipe-hint">↗ MOUSE / TOUCH SWIPE</span><button class="pause-btn" id="pauseBtn" type="button" disabled>Ⅱ <span>PAUSE</span></button></div>
+      </div>
+
+      <div class="game-stage" id="stage">
+        <canvas id="gameCanvas" aria-label="Game area. Swipe across sports balls to score and avoid the bomb and iron ball hazards."></canvas>
+        <div class="stage-vignette"></div>
+        <div class="hud" aria-live="polite">
+          <div class="hud-card score-card"><small>SCORE</small><strong id="scoreValue">0000</strong><span class="hud-caption">MATCH POINTS</span></div>
+          <div class="hud-card level-card"><small>LEVEL</small><strong id="levelValue">01</strong><span class="hud-caption" id="paceValue">WARM UP</span></div>
+          <div class="hud-card lives-card"><small>REMAINING LIVES</small><strong id="livesValue">♥ ♥ ♥</strong><span class="hud-caption">3 CHANCES</span></div>
+          <div class="hud-card combo-card"><small>COMBO</small><strong id="comboValue">x1</strong><span class="hud-caption">STREAK MULTIPLIER</span></div>
+          <div class="hud-card time-card"><small>TIME LEFT</small><strong id="timeValue">60<span>s</span></strong><span class="hud-caption">COUNTDOWN</span></div>
+        </div>
+        <div class="arena-status" id="arenaStatus"><span class="status-star">✦</span><span id="statusText">SLICE SPORTS BALLS · AVOID DANGER</span></div>
+        <div class="danger-banner" id="dangerBanner"><span>⚠</span><b>DANGER ZONE</b><i> BOMB + IRON BALL</i></div>
+        <div class="damage-flash" id="damageFlash"></div>
+
+        <div class="screen-layer" id="menuScreen">
+          <div class="menu-panel">
+            <div class="ball-showcase" aria-hidden="true"><span class="show-ball football">⚽</span><span class="show-ball tennis">🎾</span><span class="show-ball volleyball">🏐</span><span class="show-ball cricket">🏏</span><span class="show-ball baseball">⚾</span></div>
+            <p class="screen-kicker">WELCOME TO THE ARENA</p>
+            <h2>READY TO<br><span>SLASH?</span></h2>
+            <p class="screen-copy">Swipe through sports balls to score points. Watch out for the <b>bomb</b> and the <b>iron ball</b> — one hit costs a life.</p>
+            <button class="primary-btn" id="startBtn" type="button">START MATCH <span>↗</span></button>
+            <div class="menu-foot"><span>◉ 60 SECOND MATCH</span><span>✦ BEST <b id="bestMenu">0000</b></span></div>
+          </div>
+          <div class="corner-label">01 / AIM<br>FOR THE TOP</div>
+        </div>
+
+        <div class="screen-layer hidden" id="pauseScreen">
+          <div class="result-panel"><div class="result-symbol">Ⅱ</div><p class="screen-kicker">MATCH ON HOLD</p><h2>PAUSED<span>.</span></h2><p class="screen-copy">Take a breath. Your arena is waiting.</p><button class="primary-btn" id="resumeBtn" type="button">RESUME MATCH <span>↗</span></button><button class="text-btn" id="pauseMenuBtn" type="button">BACK TO HOME</button></div>
+        </div>
+
+        <div class="screen-layer hidden" id="overScreen">
+          <div class="result-panel"><div class="result-symbol" id="resultSymbol">✦</div><p class="screen-kicker" id="resultKicker">FINAL MATCH REPORT</p><h2 id="resultTitle">NICE GAME<span>!</span></h2><p class="screen-copy" id="resultDescription">You brought serious energy to the arena.</p><div class="final-score"><small>FINAL SCORE</small><strong id="finalScore">0000</strong><span id="newBest" class="new-best hidden">✦ NEW PERSONAL BEST</span></div><div class="result-stats"><div><small>BALLS SLICED</small><b id="finalBalls">0</b></div><div><small>BEST COMBO</small><b id="finalCombo">x1</b></div><div><small>LEVEL REACHED</small><b id="finalLevel">01</b></div></div><button class="primary-btn" id="playAgainBtn" type="button">PLAY AGAIN <span>↗</span></button><button class="text-btn" id="overMenuBtn" type="button">BACK TO HOME</button></div>
+        </div>
+        <div class="coach-toast" id="coachToast"><span>✦</span><b id="coachMessage">Great start. Keep your eyes on the arena.</b></div>
+      </div>
+
+      <div class="panel-footer">
+        <div class="legend">
+          <span><i class="legend-ball"></i> SLICE SPORTS BALLS</span>
+          <span><i class="legend-bomb">✹</i> BOMB</span>
+          <span><i class="legend-iron">●</i> IRON BALL / DANGER</span>
+        </div>
+        <div class="pace-meter"><span class="meter-dot"></span><span>MATCH IQ</span><b id="difficultyLabel">WARM UP</b><div class="meter-track"><i id="difficultyBar"></i></div></div>
+      </div>
+    </section>
+
+    <section class="info-row" aria-label="Game features">
+      <article class="info-card"><span class="info-icon blue">↗</span><div><b>SWIPE TO SCORE</b><p>Slice football, cricket, volleyball and more.</p></div></article>
+      <article class="info-card"><span class="info-icon red">⚠</span><div><b>AVOID THE DANGER</b><p>Bombs and iron balls cost one life.</p></div></article>
+      <article class="info-card"><span class="info-icon lime">⌁</span><div><b>PACE KEEPS RISING</b><p>Every level gets faster and more challenging.</p></div></article>
+    </section>
+
+    <footer class="footer"><span>SPORTS SLASH ARENA © 2026</span><span>PLAY SHARP. STAY CLEAR. SCORE BIG.</span><span>BUILT FOR THE ARCADE</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-panel"><button class="modal-close" id="closeHelp" type="button" aria-label="Close">×</button><p class="screen-kicker">QUICK PLAY GUIDE</p><h2 id="helpTitle">HOW TO <span>PLAY.</span></h2><div class="guide-items"><div><span class="guide-icon slice">↗</span><p><b>Swipe through sports balls</b><small>Drag your mouse or finger across any sports ball to score points.</small></p></div><div><span class="guide-icon danger">⚠</span><p><b>Avoid the bomb</b><small>Do not touch the bomb. It flashes red and costs one life.</small></p></div><div><span class="guide-icon iron">●</span><p><b>Avoid the iron ball</b><small>The heavy iron ball is marked DANGER. Hitting it costs one life.</small></p></div><div><span class="guide-icon combo">x3</span><p><b>Build a combo</b><small>Slice multiple balls in one swipe to earn a higher multiplier.</small></p></div></div><div class="adaptive-note"><b>MATCH IQ / RISING DIFFICULTY</b><p>The game increases its launch speed and spawn rate as you progress through levels. This is a local adaptive game system and does not need an internet connection or API key.</p></div><button class="primary-btn guide-done" id="helpDone" type="button">GOT IT <span>↗</span></button></div>
+  </div>
+  <noscript><p class="noscript">Please enable JavaScript to play Sports Slash Arena.</p></noscript>
+</body>
+</html>
